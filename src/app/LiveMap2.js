@@ -8,6 +8,7 @@ import {
   Popup,
   useMap,
   Polyline,
+  ZoomControl,
 } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
@@ -224,23 +225,7 @@ export default function LiveMap2() {
   return (
     <div style={{ position: "relative", width: "100%", height: "100%" }}>
       {/* --- UI Panel --- */}
-      <div
-        style={{
-          position: "absolute",
-          top: 10,
-          right: 10,
-          zIndex: 1000,
-          backgroundColor: "#1B1B1B",
-          color: "white",
-          padding: "12px",
-          borderRadius: "8px",
-          display: "flex",
-          flexDirection: "column",
-          gap: "8px",
-          boxShadow: "0 4px 12px rgba(0,0,0,0.5)",
-          width: "350px",
-        }}
-      >
+      <div className="search-panel">
         <AutoCompleteInput placeholder="From" value={from} setValue={setFrom} />
         <AutoCompleteInput placeholder="To" value={to} setValue={setTo} />
 
@@ -270,6 +255,7 @@ export default function LiveMap2() {
       <MapContainer
         center={defaultCenter}
         zoom={12}
+        zoomControl={false}
         style={{ height: "100vh", width: "100vw" }}
       >
         <TileLayer
@@ -282,6 +268,7 @@ export default function LiveMap2() {
           routeCoords={routeCoords}
           isNavigating={isNavigating}
         />
+        <ZoomControl position="bottomleft" />
 
         <LocateUserButton userLocation={userLocation} />
 

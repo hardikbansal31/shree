@@ -43,7 +43,7 @@
 /* --- Locate User Button --- */
 .locate-button {
   position: absolute;
-  top: 85px; /* Adjust as needed */
+  bottom: 85px; /* above zoom controls */
   left: 10px;
   z-index: 1000;
   background-color: white;
@@ -92,4 +92,44 @@
 
 .action-button.secondary:hover {
   background-color: #9b2c2c;
+}
+
+/* Default desktop styling */
+.search-panel {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1000;
+  background-color: #1b1b1b;
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  width: 350px;
+}
+
+/* Mobile styling */
+@media (max-width: 768px) {
+  .search-panel {
+    top: 10px;
+    right: 50%;
+    transform: translateX(50%);
+    width: 90%;
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .search-panel input {
+    font-size: 14px;
+    padding: 6px;
+    border-radius: 6px;
+  }
+
+  .action-button {
+    padding: 8px;
+    font-size: 14px;
+  }
 }
